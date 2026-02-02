@@ -1,0 +1,39 @@
+{
+  "name": "lumeglabs",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "babel src -d dist --copy-files",
+    "dev": "nodemon  src/bin/app.js",
+    "server:build": "node dist/bin/app.js",
+    "g-env": "cp.example .env",
+    "migrate:up": "npx sequelize-cli db:migrate",
+    "migrate:undo": "npx sequelize-cli db:migrate:undo",
+    "setup-admin": "sequelize db:seed --seed 20220818070305-super-admin.js",
+    "setup-item-type": "sequelize db:seed --seed 20220818070305-item-types.js",
+    "setup-modules": "sequelize db:seed --seed 20220818070305-application-modules"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "i18n": "^0.15.3",
+    "morgan": "^1.10.1",
+    "mysql2": "^3.16.2",
+    "nodemon": "^3.1.11",
+    "sequelize": "^6.37.7",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.6",
+    "@babel/preset-env": "^7.28.6",
+    "@babel/register": "^7.28.6",
+    "sequelize-cli": "^6.6.5"
+  }
+}
